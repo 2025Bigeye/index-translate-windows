@@ -243,11 +243,14 @@ class _ConnPool:
     * nothing ever waits on a semaphore, so a burst can never fail.
     """
 
-    def __init__(self, host, port=443, maxsize=16, timeout=180):
+    def __init__(self, host, port=443, maxsize=16, timeout=180, max_idle_age=30):
         self.host = host
         self.port = port
         self.timeout = timeout
         self.maxsize = maxsize
+        # Keep-alive sockets go stale when an upstream closes an idle connection.
+        # Anything idle longer than this is discarded instead of being reused.
+        self.max_idle_age = max_idle_age
         self._q = queue.LifoQueue()
         self._lock = threading.Lock()
         self.created = 0
@@ -259,9 +262,14 @@ class _ConnPool:
             self.host, self.port, context=_SSL_CTX, timeout=self.timeout
         )
         conn.connect()
+        conn._it_idle_since = time.monotonic()
         with self._lock:
             self.created += 1
         return conn
+
+    def fresh(self):
+        """Always open a brand-new connection (used by stale-socket retries)."""
+        return self._new()
 
     def acquire(self, timeout=10):
         """Return a connection. Never blocks: opens one when none are idle."""
@@ -270,7 +278,8 @@ class _ConnPool:
                 conn = self._q.get_nowait()
             except queue.Empty:
                 return self._new()
-            if conn.sock is None:
+            age = time.monotonic() - getattr(conn, "_it_idle_since", 0)
+            if conn.sock is None or age > self.max_idle_age:
                 self.discard(conn)
                 continue
             with self._lock:
@@ -285,6 +294,7 @@ class _ConnPool:
         if self._q.qsize() >= self.maxsize:
             self.discard(conn)
             return
+        conn._it_idle_since = time.monotonic()
         self._q.put_nowait(conn)
 
     def discard(self, conn):
@@ -418,13 +428,21 @@ class _PooledResponse:
 
 _orig_urlopen = urllib.request.urlopen
 
-# Errors that usually mean "the pooled socket went stale while idle".
+# Errors that mean "the pooled socket went stale while idle" or the upstream
+# dropped the connection. Any of these must trigger a retry on a *fresh*
+# socket, because every other pooled socket may have gone stale at the same
+# time (upstream idle timeouts close them as a batch).
 _STALE = (
     http.client.RemoteDisconnected,
     http.client.CannotSendRequest,
     http.client.BadStatusLine,
+    http.client.IncompleteRead,
     ConnectionResetError,
+    ConnectionAbortedError,
     BrokenPipeError,
+    TimeoutError,
+    ssl.SSLError,
+    OSError,
 )
 def _pooled_urlopen(req, *args, **kwargs):
     url = req.full_url if hasattr(req, "full_url") else req.get_full_url()
@@ -455,18 +473,20 @@ def _pooled_urlopen(req, *args, **kwargs):
 
     source = _extract_source(data)
     last_err = None
-    for attempt in (0, 1, 2):
-        conn = pool.acquire()
+    # The first attempt may reuse a warm socket. Every retry MUST use a fresh
+    # connection: retrying with another pooled socket just burns the attempt
+    # budget when several idle sockets were closed by the upstream together.
+    for attempt in range(4):
+        conn = pool.acquire() if attempt == 0 else pool.fresh()
         try:
             conn.request(method, path, body=data, headers=headers)
             resp = conn.getresponse()
             return _PooledResponse(conn, resp, [], source, pool)
         except _STALE as e:
-            # A pooled socket went stale while idle (server closed it).
-            # Discard and retry on a fresh connection.
+            # Stale socket: discard it, then retry on a freshly opened one.
             last_err = e
             pool.discard(conn)
-            if attempt == 2:
+            if attempt == 3:
                 raise
             continue
         except (http.client.HTTPException, OSError) as e:
