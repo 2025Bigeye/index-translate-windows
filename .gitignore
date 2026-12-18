@@ -1,0 +1,28 @@
+# runtime / build outputs
+dist/
+*.log
+*.bak
+*.bak.*
+*.pid
+
+# python caches
+__pycache__/
+*.pyc
+
+# local test artifacts
+_install_test/
+_testdata/
+_build_tools/
+
+# local dev/debug artifacts (excluded from public repo)
+_i18n_research/
+_p0_diag/
+_parse_review_tmp.py
+*.bak*
+HANDOFF.md
+tools/step-recordings/
+assets/icons/_edge_profile*/
+assets/icons/_edge_err*.txt
+assets/icons/_edge_out*.txt
+assets/icons/_raster_tmp/
+assets/icons/v2/_piptmp/

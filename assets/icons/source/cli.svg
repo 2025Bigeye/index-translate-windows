@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B3B40"/>
+      <stop offset="1" stop-color="#0A181F"/>
+    </linearGradient>
+    <radialGradient id="hi" cx="0.26" cy="0.18" r="0.8">
+      <stop offset="0" stop-color="#9CF2D5" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#9CF2D5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="222" fill="url(#bg)"/>
+  <rect width="1024" height="1024" rx="222" fill="url(#hi)"/>
+  <rect x="8" y="8" width="1008" height="1008" rx="217" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="7"/>
+
+  <!-- terminal window -->
+  <rect x="184" y="264" width="656" height="520" rx="92" fill="#000000" opacity="0.22"/>
+  <rect x="174" y="250" width="656" height="520" rx="92" fill="#0D1F25" stroke="#56858A" stroke-width="14"/>
+  <circle cx="281" cy="344" r="20" fill="#FF8795"/>
+  <circle cx="354" cy="344" r="20" fill="#FFD26F"/>
+  <circle cx="427" cy="344" r="20" fill="#6CE2AE"/>
+  <path d="M242 402 H772" stroke="#31585D" stroke-width="8"/>
+
+  <!-- prompt -->
+  <path d="M311 470 L423 555 L311 640" fill="none" stroke="#55E6A5" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="474" y="615" width="246" height="54" rx="27" fill="#8BFFCA"/>
+
+  <!-- accent -->
+  <path d="M801 228 L813 266 L851 278 L813 290 L801 328 L789 290 L751 278 L789 266 Z" fill="#8BFFCA"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256">
+  <!-- Index-Translate app icon: two layered speech bubbles, "A" and "文". Transparent, no plate. -->
+  <!-- thin light halo so the strokes stay readable on mid/dark wallpapers -->
+  <g fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="6.4" d="M18 31.4H17.2L10.5 37V15.6A5.6 5.6 0 0 1 16.1 10H34.4A5.6 5.6 0 0 1 40 15.6V22.4"/>
+    <path stroke-width="6.4" d="M30.4 30.2H47.9A5.6 5.6 0 0 1 53.5 35.8V54L47.6 50.2H30.4A5.6 5.6 0 0 1 24.8 44.6V35.8A5.6 5.6 0 0 1 30.4 30.2Z"/>
+    <path stroke-width="5.6" d="M19.6 23.6L25.2 15L30.8 23.6M21.6 20.8H28.8"/>
+    <path stroke-width="5.2" d="M38.7 34.3L40.2 36.4M31.8 38H47M44.6 38C42.6 41 39 43.4 32.2 44.8M34.4 38C36.4 41 39.9 43.4 46.6 44.8"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- back bubble (source language) + A -->
+    <path stroke="#1F4E79" stroke-width="4" d="M18 31.4H17.2L10.5 37V15.6A5.6 5.6 0 0 1 16.1 10H34.4A5.6 5.6 0 0 1 40 15.6V22.4"/>
+    <path stroke="#1F4E79" stroke-width="3.2" d="M19.6 23.6L25.2 15L30.8 23.6M21.6 20.8H28.8"/>
+    <!-- front bubble (target language) + 文 -->
+    <path stroke="#0F9B94" stroke-width="4" d="M30.4 30.2H47.9A5.6 5.6 0 0 1 53.5 35.8V54L47.6 50.2H30.4A5.6 5.6 0 0 1 24.8 44.6V35.8A5.6 5.6 0 0 1 30.4 30.2Z"/>
+    <path stroke="#0F9B94" stroke-width="2.8" d="M38.7 34.3L40.2 36.4M31.8 38H47M44.6 38C42.6 41 39 43.4 32.2 44.8M34.4 38C36.4 41 39.9 43.4 46.6 44.8"/>
+  </g>
+</svg>

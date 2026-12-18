@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256">
+  <!-- Stop the local translation service: same ring + stop square. Transparent, no plate. -->
+  <g stroke="#FFFFFF" stroke-opacity="0.55" stroke-linejoin="round">
+    <circle cx="32" cy="32" r="23" fill="none" stroke-width="6.4"/>
+    <rect x="23.5" y="23.5" width="17" height="17" rx="3" fill="#FFFFFF" stroke-width="5.4"/>
+  </g>
+  <circle cx="32" cy="32" r="23" fill="none" stroke="#1F4E79" stroke-width="4"/>
+  <rect x="23.5" y="23.5" width="17" height="17" rx="3" fill="#E0523F" stroke="#E0523F" stroke-width="3" stroke-linejoin="round"/>
+</svg>

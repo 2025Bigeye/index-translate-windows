@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#433765"/>
+      <stop offset="1" stop-color="#211A3A"/>
+    </linearGradient>
+    <radialGradient id="hi" cx="0.26" cy="0.18" r="0.8">
+      <stop offset="0" stop-color="#E6D8FF" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#E6D8FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="222" fill="url(#bg)"/>
+  <rect width="1024" height="1024" rx="222" fill="url(#hi)"/>
+  <rect x="8" y="8" width="1008" height="1008" rx="217" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="7"/>
+
+  <!-- settings card -->
+  <rect x="226" y="246" width="576" height="532" rx="100" fill="#2D254D" stroke="#A18CD0" stroke-width="13"/>
+
+  <!-- sliders -->
+  <rect x="304" y="366" width="420" height="36" rx="18" fill="#574777"/>
+  <rect x="304" y="366" width="148" height="36" rx="18" fill="#A995E6"/>
+  <circle cx="452" cy="384" r="40" fill="#F8F5FF"/>
+
+  <rect x="304" y="500" width="420" height="36" rx="18" fill="#574777"/>
+  <rect x="304" y="500" width="284" height="36" rx="18" fill="#F8BF6B"/>
+  <circle cx="588" cy="518" r="40" fill="#F8F5FF"/>
+
+  <rect x="304" y="634" width="420" height="36" rx="18" fill="#574777"/>
+  <rect x="304" y="634" width="204" height="36" rx="18" fill="#A995E6"/>
+  <circle cx="508" cy="652" r="40" fill="#F8F5FF"/>
+
+  <path d="M835 208 L846 241 L879 252 L846 263 L835 296 L824 263 L791 252 L824 241 Z" fill="#FFD58A"/>
+</svg>

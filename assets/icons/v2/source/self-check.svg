@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256">
+  <!-- Self check: same ring + check mark. Transparent, no plate. -->
+  <g fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="32" r="23"/>
+    <path d="M19.6 33.4L27.7 41.6L44.5 23.9"/>
+  </g>
+  <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="32" r="23" stroke="#1F4E79"/>
+    <path stroke="#0F9B94" d="M19.6 33.4L27.7 41.6L44.5 23.9"/>
+  </g>
+</svg>

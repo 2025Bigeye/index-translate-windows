@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#203C63"/>
+      <stop offset="1" stop-color="#0D1D36"/>
+    </linearGradient>
+    <radialGradient id="hi" cx="0.26" cy="0.18" r="0.8">
+      <stop offset="0" stop-color="#A7D8FF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#A7D8FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#58ECD2"/>
+      <stop offset="1" stop-color="#2CCDB3"/>
+    </linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3A6CA8"/>
+      <stop offset="1" stop-color="#274C7D"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="222" fill="url(#bg)"/>
+  <rect width="1024" height="1024" rx="222" fill="url(#hi)"/>
+  <rect x="8" y="8" width="1008" height="1008" rx="217" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="7"/>
+
+  <!-- back message: Latin A -->
+  <rect x="212" y="222" width="446" height="360" rx="98" fill="#071324" opacity="0.28"/>
+  <path d="M312 548 L266 626 Q256 642 278 632 L408 558 Z" fill="url(#back)"/>
+  <rect x="204" y="206" width="446" height="360" rx="98" fill="url(#back)" stroke="#76B3EF" stroke-width="13"/>
+  <path d="M347 482 L423 316 L499 482" fill="none" stroke="#E5F2FF" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M373 419 H473" fill="none" stroke="#E5F2FF" stroke-width="40" stroke-linecap="round"/>
+
+  <!-- front message: 文 -->
+  <rect x="404" y="411" width="436" height="334" rx="98" fill="#071324" opacity="0.24"/>
+  <path d="M704 730 L742 786 Q750 798 762 783 L796 724 Z" fill="#30D2B8"/>
+  <rect x="398" y="398" width="436" height="334" rx="98" fill="url(#front)" stroke="#A5F7E8" stroke-width="11"/>
+  <path d="M601 450 L631 485" fill="none" stroke="#10233E" stroke-width="45" stroke-linecap="round"/>
+  <path d="M476 519 H744" fill="none" stroke="#10233E" stroke-width="44" stroke-linecap="round"/>
+  <path d="M671 521 C639 586 574 635 493 667" fill="none" stroke="#10233E" stroke-width="44" stroke-linecap="round"/>
+  <path d="M551 532 C586 582 640 625 717 655" fill="none" stroke="#10233E" stroke-width="44" stroke-linecap="round"/>
+
+  <!-- direction arrow badge -->
+  <circle cx="790" cy="754" r="69" fill="#12315B" stroke="#A2E5F2" stroke-width="12"/>
+  <path d="M757 755 H823 M798 724 L829 755 L798 786" fill="none" stroke="#A8F4FF" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- sparkles -->
+  <path d="M858 208 L872 250 L914 264 L872 278 L858 320 L844 278 L802 264 L844 250 Z" fill="#A9F3E5" opacity="0.96"/>
+  <circle cx="798" cy="336" r="15" fill="#8CCFE9" opacity="0.9"/>
+</svg>

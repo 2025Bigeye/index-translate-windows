@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256">
+  <!-- Uninstall: line-art bin, coral inner ribs. Transparent, no plate. -->
+  <g fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 18.25H53"/>
+    <path d="M25.5 18.25V12.75A2.5 2.5 0 0 1 28 10.25H36A2.5 2.5 0 0 1 38.5 12.75V18.25"/>
+    <path d="M17.5 18.25L19 48.75A5 5 0 0 0 24 53.75H40A5 5 0 0 0 45 48.75L46.5 18.25"/>
+    <path d="M27.5 26.75V44.25M36.5 26.75V44.25"/>
+  </g>
+  <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#1F4E79" d="M11 18.25H53"/>
+    <path stroke="#1F4E79" d="M25.5 18.25V12.75A2.5 2.5 0 0 1 28 10.25H36A2.5 2.5 0 0 1 38.5 12.75V18.25"/>
+    <path stroke="#1F4E79" d="M17.5 18.25L19 48.75A5 5 0 0 0 24 53.75H40A5 5 0 0 0 45 48.75L46.5 18.25"/>
+    <path stroke="#E0523F" d="M27.5 26.75V44.25M36.5 26.75V44.25"/>
+  </g>
+</svg>

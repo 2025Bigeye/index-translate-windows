@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256">
+  <!-- Write configuration: three sliders, one gold accent knob. Transparent, no plate. -->
+  <g stroke="#FFFFFF" stroke-opacity="0.55" stroke-linecap="round">
+    <path stroke-width="6.4" fill="none" d="M10 16H14M30 16H54M10 32H34M50 32H54M10 48H22M38 48H54"/>
+    <g stroke-width="5" fill="#FFFFFF">
+      <circle cx="22" cy="16" r="5"/>
+      <circle cx="42" cy="32" r="5"/>
+      <circle cx="30" cy="48" r="5"/>
+    </g>
+  </g>
+  <g stroke-linecap="round">
+    <path stroke="#1F4E79" stroke-width="4" fill="none" d="M10 16H14M30 16H54M10 32H34M50 32H54M10 48H22M38 48H54"/>
+    <circle cx="22" cy="16" r="5" fill="#1F4E79"/>
+    <circle cx="42" cy="32" r="5" fill="#D18A1C"/>
+    <circle cx="30" cy="48" r="5" fill="#1F4E79"/>
+  </g>
+</svg>
