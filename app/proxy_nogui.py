@@ -19,6 +19,7 @@ The upstream call_api.py is left completely untouched.
 """
 import atexit
 import http.client
+import http.server
 import json
 import os
 import queue
@@ -72,7 +73,35 @@ TRANS_LOG = os.path.join(DATA_DIR, "translation.log")
 SETTINGS = os.path.join(DATA_DIR, "setting.txt")
 BASE_SETTINGS = os.path.join(BASE, "setting.txt")
 PID_FILE = os.path.join(DATA_DIR, "proxy.pid")
-PORT = int(os.environ.get("INDEX_TRANSLATE_PORT", "8080") or 8080)
+def _resolve_port() -> int:
+    """Effective port: env override > port= in setting.txt > 8080."""
+    env = os.environ.get("INDEX_TRANSLATE_PORT", "").strip()
+    if env:
+        try:
+            n = int(env)
+            if 1024 <= n <= 65535:
+                return n
+        except ValueError:
+            pass
+    for p in (SETTINGS, BASE_SETTINGS):
+        try:
+            with open(p, encoding="utf-8-sig") as f:
+                for raw in f:
+                    line = raw.strip()
+                    if not line or line.startswith("#") or line.startswith(";"):
+                        continue
+                    if "=" in line:
+                        k, v = line.split("=", 1)
+                        if k.strip().lower() == "port":
+                            n = int(v.strip())
+                            if 1024 <= n <= 65535:
+                                return n
+        except (OSError, ValueError):
+            continue
+    return 8080
+
+
+PORT = _resolve_port()
 HOST = os.environ.get("INDEX_TRANSLATE_HOST", "127.0.0.1") or "127.0.0.1"
 
 log = open(LOG, "a", encoding="utf-8", buffering=1)
@@ -629,6 +658,68 @@ def _remove_pid():
 
 
 atexit.register(_remove_pid)
+
+# ---------------------------------------------------------------------------
+# graceful stop: listen for the named Win32 stop event owned by this data dir
+# ---------------------------------------------------------------------------
+
+def _create_stop_event():
+    """Create the named manual-reset stop event; return (kernel32, handle) or None."""
+    if os.name != "nt":
+        return None
+    try:
+        import ctypes
+        from ctypes import wintypes
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.CreateEventW.argtypes = [wintypes.LPVOID, wintypes.BOOL, wintypes.BOOL, wintypes.LPCWSTR]
+        kernel32.CreateEventW.restype = wintypes.HANDLE
+        kernel32.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+        kernel32.WaitForSingleObject.restype = wintypes.DWORD
+        handle = kernel32.CreateEventW(None, True, False, _stop_event_name())
+        if not handle:
+            return None
+        return kernel32, handle
+    except Exception:
+        return None
+
+
+def _stop_event_name():
+    raw = os.environ.get("INDEX_TRANSLATE_STOP_EVENT", "").strip()
+    if raw:
+        return raw
+    import hashlib
+    d = os.path.normcase(os.path.abspath(DATA_DIR))
+    return "Local\\IndexTranslateStop-" + hashlib.sha1(d.encode("utf-8", "replace")).hexdigest()[:16]
+
+
+_orig_serve_forever = http.server.ThreadingHTTPServer.serve_forever
+
+
+def _serve_forever_with_stop(self, poll_interval=0.5):
+    """Same as serve_forever, but a watcher thread calls shutdown() on stop signal."""
+    ev = _create_stop_event()
+    if ev is not None:
+        kernel32, handle = ev
+
+        def _watch():
+            try:
+                while True:
+                    if kernel32.WaitForSingleObject(handle, 250) == 0:
+                        # shutdown() must run on a different thread than serve_forever.
+                        try:
+                            self.shutdown()
+                        except Exception:
+                            pass
+                        return
+            except Exception:
+                return
+
+        threading.Thread(target=_watch, name="stop-watcher", daemon=True).start()
+    return _orig_serve_forever(self, poll_interval=poll_interval)
+
+
+http.server.ThreadingHTTPServer.serve_forever = _serve_forever_with_stop
+http.server.HTTPServer.serve_forever = _serve_forever_with_stop
 
 sys.argv = [SCRIPT, "--serve", str(PORT), "--host", HOST]
 try:

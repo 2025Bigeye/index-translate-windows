@@ -32,6 +32,13 @@ ICONS = {
     "config": "config.svg",
     "uninstall": "uninstall.svg",
 }
+# Tray status icons: approved app artwork with a small status dot added in memory
+# (sources stay untouched). running = green dot, stopped = grey dot, with a
+# thin white ring so the dot reads on both dark and light taskbars.
+TRAY_DOTS = {
+    "tray-running": ("#1E9E62", "7.2"),
+    "tray-stopped": ("#8C8F94", "7.2"),
+}
 
 
 def render(svg_path: Path, px: int) -> Image.Image:
@@ -70,6 +77,46 @@ def png_frame(im: Image.Image) -> bytes:
     buf = io.BytesIO()
     im.save(buf, format="PNG", optimize=True)
     return buf.getvalue()
+
+
+def tray_svg_sources() -> dict[str, str]:
+    """Return SVG markup for tray variants, derived from the approved app.svg."""
+    base = (SRC / "app.svg").read_text(encoding="utf-8")
+    marker = "</svg>"
+    if marker not in base:
+        raise ValueError("app.svg has no closing </svg>")
+    out = {}
+    for name, (color, radius) in TRAY_DOTS.items():
+        dot = (
+            f'  <circle cx="49.5" cy="49.5" r="{radius}" fill="#FFFFFF" fill-opacity="0.95"/>\n'
+            f'  <circle cx="49.5" cy="49.5" r="5.4" fill="{color}"/>\n'
+        )
+        out[name] = base.replace(marker, dot + marker)
+    return out
+
+
+def build_ico_from_markup(markup: str, dst: Path) -> list[int]:
+    """Render an in-memory SVG string to a multi-size ICO."""
+    frames = []
+    for px in SIZES:
+        raw_svg = resvg_py.svg_to_bytes(svg_string=markup, width=px, height=px)
+        im = Image.open(io.BytesIO(raw_svg)).convert("RGBA")
+        if im.size != (px, px):
+            raise ValueError(f"{dst.name}: rendered {im.size}, expected {(px, px)}")
+        raw = png_frame(im) if px >= 256 else dib_frame(im)
+        frames.append((px, raw))
+    header = struct.pack("<HHH", 0, 1, len(frames))
+    offset = len(header) + 16 * len(frames)
+    entries, payload = [], []
+    for px, raw in frames:
+        entries.append(struct.pack(
+            "<BBBBHHII", 0 if px == 256 else px, 0 if px == 256 else px,
+            0, 0, 1, 32, len(raw), offset
+        ))
+        payload.append(raw)
+        offset += len(raw)
+    dst.write_bytes(header + b"".join(entries) + b"".join(payload))
+    return list(SIZES)
 
 
 def build_ico(svg_path: Path, dst: Path) -> list[int]:
@@ -127,6 +174,11 @@ def main() -> int:
         build_ico(SRC / svg, path)
         frames = verify_ico(path)
         print(f"{name:14s} {path.stat().st_size:6d} bytes  sizes={','.join(map(str, frames))}  (source {svg})")
+    for name, markup in tray_svg_sources().items():
+        path = OUT / f"{name}.ico"
+        build_ico_from_markup(markup, path)
+        frames = verify_ico(path)
+        print(f"{name:14s} {path.stat().st_size:6d} bytes  sizes={','.join(map(str, frames))}  (source app.svg + status dot)")
     return 0
 
 

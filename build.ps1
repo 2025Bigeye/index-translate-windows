@@ -1,7 +1,7 @@
 # build.ps1 - 构建 Index-Translate 开箱即用 Windows 安装器
 # 用法: powershell -ExecutionPolicy Bypass -File build.ps1 [-Version 1.0.0]
 param(
-    [string]$Version = "1.0.0",
+    [string]$Version = "1.1.0",
     [string]$Iscc = "",
     [string]$OutDir = ""
 )
@@ -18,8 +18,8 @@ if (-not $Iscc) {
 if (-not $Iscc -or -not (Test-Path -LiteralPath $Iscc)) { throw "ISCC.exe not found. Install Inno Setup 6 first." }
 if (-not (Test-Path (Join-Path $root "runtime\python\pythonw.exe"))) { throw "runtime\python missing." }
 $iconDirs = "assets\icons\v2\ico"
-$requiredIcons = @("app","gui","cli","service-start","service-stop","self-check","config","uninstall") | ForEach-Object { "$iconDirs\$_.ico" }
-foreach ($f in @("app\proxy_nogui.py","app\inference\llm\call_api.py","tools\itproxy.py","tools\translate_cli.py","tools\translator_ui.py","tools\first_run.py","README_INSTALL.md","LICENSE") + $requiredIcons) {
+$requiredIcons = @("app","gui","cli","service-start","service-stop","self-check","config","uninstall","tray-running","tray-stopped") | ForEach-Object { "$iconDirs\$_.ico" }
+foreach ($f in @("app\proxy_nogui.py","app\inference\llm\call_api.py","tools\itproxy.py","tools\settings_store.py","tools\tray_win.py","tools\translate_cli.py","tools\translator_ui.py","tools\first_run.py","README_INSTALL.md","LICENSE") + $requiredIcons) {
     if (-not (Test-Path (Join-Path $root $f))) { throw "missing required file: $f" }
 }
 
